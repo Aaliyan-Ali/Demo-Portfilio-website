@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechBazaar - Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        .heading-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .profile-pic-container {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 8px;
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: white;
+            background-image:url("ASD.jpg");
+
+            background-size: cover;
+            background-position: center 20%;
+        }
+        .skill-bar {
+            height: 10px;
+            border-radius: 5px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+        .skill-progress {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 1.5s ease-in-out;
+        }
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(102, 126, 234, 0.5); }
+            to { box-shadow: 0 0 20px rgba(102, 126, 234, 0.8); }
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 30px;
+        }
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 15px;
+            width: 1px;
+            height: calc(100% + 15px);
+            background-color: #667eea;
+        }
+        .timeline-item:last-child:after {
+            display: none;
+        }
+        .hover-lift {
+            transition: transform 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+        }
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #667eea;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #667eea; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-blue-50 to-purple-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="gradient-bg p-2 rounded-lg">
+                        <i class="fas fa-store text-white text-xl"></i>
+                    </div>
+                    <a href="index.html" class="heading-font text-2xl font-bold gradient-text">TechBazaar</a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="font-semibold text-gray-600 hover:text-blue-600 transition-colors">Proposal</a>
+                    <a href="ecommerce.html" class="font-semibold text-gray-600 hover:text-blue-600 transition-colors">E-Commerce</a>
+                    <a href="portfolio.html" class="font-semibold text-blue-600 border-b-2 border-blue-600 pb-1">Portfolio</a>
+                    <a href="ecommerce.html#cart" class="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-6 py-2 rounded-full font-medium hover:shadow-lg transition-shadow">Go Shopping</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-blue-600">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden mt-4 space-y-3 pb-4">
+                <a href="index.html" class="block font-semibold text-gray-600 hover:text-blue-600 pl-4 py-2 transition-colors">Project Proposal</a>
+                <a href="ecommerce.html" class="block font-semibold text-gray-600 hover:text-blue-600 pl-4 py-2 transition-colors">E-Commerce</a>
+                <a href="portfolio.html" class="block font-semibold text-blue-600 border-l-4 border-blue-600 pl-4 py-2">Portfolio</a>
+                <a href="ecommerce.html#cart" class="block bg-gradient-to-r from-blue-500 to-purple-500 text-white px-6 py-2 rounded-full font-medium text-center mt-4">Go Shopping</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Header -->
+    <section class="py-12 md:py-16">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center">
+                <!-- Profile Picture -->
+                <div class="lg:w-1/3 flex justify-center mb-10 lg:mb-0">
+                    <div class="profile-pic-container animate-glow">
+                        <div class="profile-pic"></div>
+                    </div>
+                </div>
+                
+                <!-- Profile Info -->
+                <div class="lg:w-2/3 lg:pl-12 text-center lg:text-left">
+                    <h1 class="heading-font text-4xl md:text-5xl font-bold text-gray-800 mb-4">Aaliyan Ali</h1>
+                    <div class="typewriter text-xl text-blue-600 font-semibold mb-6 inline-block">
+                        Computer Science Student & Web Developer
+                    </div>
+                    <p class="text-gray-700 text-lg mb-8 max-w-2xl">
+                        I am a passionate 4th semester BSCS student with expertise in web development, networking, database management, marketing, and graphic design. I enjoy creating responsive, user-friendly websites and applications that solve real-world problems.
+                    </p>
+                    
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-6 py-3 rounded-full font-medium">
+                            <i class="fas fa-graduation-cap mr-2"></i> BSCS Semester 4
+                        </div>
+                        <div class="bg-white border-2 border-blue-500 text-blue-600 px-6 py-3 rounded-full font-medium">
+                            <i class="fas fa-laptop-code mr-2"></i> Web Developer
+                        </div>
+                        <div class="bg-white border-2 border-purple-500 text-purple-600 px-6 py-3 rounded-full font-medium">
+                            <i class="fas fa-briefcase mr-2"></i> Business Developer
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="heading-font text-3xl font-bold text-center mb-12">Skills & Expertise</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Technical Skills -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-8 flex items-center">
+                        <i class="fas fa-code text-blue-500 mr-3"></i> Technical Skills
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Web Development (HTML, CSS, JS)</span>
+                                <span class="text-blue-600 font-bold">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress gradient-bg" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Networking & Security</span>
+                                <span class="text-blue-600 font-bold">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress gradient-bg" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Database Management</span>
+                                <span class="text-blue-600 font-bold">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress gradient-bg" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">UI/UX Design</span>
+                                <span class="text-blue-600 font-bold">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress gradient-bg" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Professional Skills -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-8 flex items-center">
+                        <i class="fas fa-chart-line text-purple-500 mr-3"></i> Professional Skills
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Digital Marketing</span>
+                                <span class="text-purple-600 font-bold">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress bg-gradient-to-r from-purple-500 to-pink-500" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Graphic Design</span>
+                                <span class="text-purple-600 font-bold">70%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress bg-gradient-to-r from-purple-500 to-pink-500" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Business Development</span>
+                                <span class="text-purple-600 font-bold">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress bg-gradient-to-r from-purple-500 to-pink-500" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold">Project Management</span>
+                                <span class="text-purple-600 font-bold">78%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress bg-gradient-to-r from-purple-500 to-pink-500" style="width: 78%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section class="py-12">
+        <div class="container mx-auto px-6">
+            <h2 class="heading-font text-3xl font-bold text-center mb-12">Work Experience</h2>
+            
+            <div class="max-w-3xl mx-auto">
+                <!-- Experience 1 -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 mb-8 hover-lift">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800">Business Developer</h3>
+                            <p class="text-blue-600 font-semibold">Devrolin</p>
+                        </div>
+                        <div class="mt-2 md:mt-0">
+                            <span class="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-4 py-2 rounded-full font-medium">4 months</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        Responsible for developing and implementing business strategies to increase company revenue and establish partnerships with key technology vendors.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full">Business Strategy</span>
+                        <span class="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full">Partnership Development</span>
+                        <span class="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full">Market Research</span>
+                        <span class="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full">Client Negotiation</span>
+                    </div>
+                </div>
+                
+                <!-- Experience 2 -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 hover-lift">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800">Front-End Web Developer</h3>
+                            <p class="text-purple-600 font-semibold">Developer Heb Corporation</p>
+                        </div>
+                        <div class="mt-2 md:mt-0">
+                            <span class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 py-2 rounded-full font-medium">2 months</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        Developed responsive web applications using HTML, CSS, and JavaScript. Collaborated with design team to implement UI/UX designs and optimized website performance.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-purple-100 text-purple-800 text-sm px-3 py-1 rounded-full">HTML/CSS</span>
+                        <span class="bg-purple-100 text-purple-800 text-sm px-3 py-1 rounded-full">JavaScript</span>
+                        <span class="bg-purple-100 text-purple-800 text-sm px-3 py-1 rounded-full">Responsive Design</span>
+                        <span class="bg-purple-100 text-purple-800 text-sm px-3 py-1 rounded-full">UI/UX Implementation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Contact -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Education -->
+                <div>
+                    <h2 class="heading-font text-3xl font-bold mb-8 flex items-center">
+                        <i class="fas fa-university text-green-500 mr-3"></i> Education
+                    </h2>
+                    
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 hover-lift">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Bachelor of Science in Computer Science (BSCS)</h3>
+                        <p class="text-green-700 font-semibold mb-2">Currently: Semester 4</p>
+                        <p class="text-gray-700 mb-6">
+                            Currently pursuing my degree with a focus on web technologies, database management, and computer networking. Relevant coursework includes:
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-white/70 rounded-lg p-3 text-center">
+                                <i class="fas fa-code text-green-600 mb-2"></i>
+                                <p class="font-medium">Web Programming</p>
+                            </div>
+                            <div class="bg-white/70 rounded-lg p-3 text-center">
+                                <i class="fas fa-database text-green-600 mb-2"></i>
+                                <p class="font-medium">Database Systems</p>
+                            </div>
+                            <div class="bg-white/70 rounded-lg p-3 text-center">
+                                <i class="fas fa-network-wired text-green-600 mb-2"></i>
+                                <p class="font-medium">Computer Networks</p>
+                            </div>
+                            <div class="bg-white/70 rounded-lg p-3 text-center">
+                                <i class="fas fa-project-diagram text-green-600 mb-2"></i>
+                                <p class="font-medium">Data Structures</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact & Projects -->
+                <div>
+                    <h2 class="heading-font text-3xl font-bold mb-8 flex items-center">
+                        <i class="fas fa-paper-plane text-yellow-500 mr-3"></i> Contact & Projects
+                    </h2>
+                    
+                    <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl p-8 hover-lift">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Get In Touch</h3>
+                        
+                        <div class="space-y-6 mb-8">
+                            <div class="flex items-center">
+                                <div class="bg-white p-3 rounded-lg mr-4">
+                                    <i class="fas fa-envelope text-yellow-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-600">Email</p>
+                                    <p class="font-semibold">aaliyan.ali@example.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="bg-white p-3 rounded-lg mr-4">
+                                    <i class="fas fa-phone text-yellow-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-600">Phone</p>
+                                    <p class="font-semibold">+92 00000000</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="bg-white p-3 rounded-lg mr-4">
+                                    <i class="fas fa-map-marker-alt text-yellow-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-600">Location</p>
+                                    <p class="font-semibold">Islamabad, Pakistan</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold text-lg mb-4">Recent Projects</h4>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="bg-white/80 text-gray-800 px-4 py-2 rounded-full">TechBazaar E-Commerce</span>
+                                <span class="bg-white/80 text-gray-800 px-4 py-2 rounded-full">Portfolio Website</span>
+                                <span class="bg-white/80 text-gray-800 px-4 py-2 rounded-full">Business Analytics Dashboard</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="gradient-bg p-2 rounded-lg">
+                            <i class="fas fa-store text-white"></i>
+                        </div>
+                        <span class="heading-font text-2xl font-bold">TechBazaar</span>
+                    </div>
+                    <p class="text-gray-400">Your one-stop tech shop</p>
+                </div>
+                
+                <div class="flex space-x-6 mb-8 md:mb-0">
+                    <a href="index.html" class="text-white hover:text-blue-400 transition-colors">Proposal</a>
+                    <a href="ecommerce.html" class="text-white hover:text-blue-400 transition-colors">E-Commerce</a>
+                    <a href="portfolio.html" class="text-white hover:text-blue-400 transition-colors">Portfolio</a>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400">Developed by <span class="text-white font-semibold">Aaliyan Ali</span></p>
+                    <p class="text-gray-400 text-sm mt-1">BSCS Semester 4 | Instructor: Sir Habib</p>
+                    <div class="flex justify-center md:justify-end space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-github text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>&copy; 2023 TechBazaar. All rights reserved. | Portfolio of Aaliyan Ali</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate skill bars
+            const skillBars = document.querySelectorAll('.skill-progress');
+            skillBars.forEach(bar => {
+                // Reset width to 0
+                const width = bar.style.width;
+                bar.style.width = '0';
+                
+                // Animate after a short delay
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+            
+            // Mobile Menu Toggle
+            document.getElementById('mobile-menu-button').addEventListener('click', function() {
+                const menu = document.getElementById('mobile-menu');
+                menu.classList.toggle('hidden');
+                
+                // Change icon
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('fa-bars')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
